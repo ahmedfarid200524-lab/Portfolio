@@ -187,6 +187,71 @@ const BrowserFrame = ({
   )
 }
 
+/* ---------- Live site preview in an iPhone frame (shows it's responsive) ---------- */
+
+const PHONE_WIDTH = 390 // iPhone-sized viewport the site renders at, then gets scaled down
+const PHONE_HEIGHT = 844
+
+const PhoneFrame = ({ url, title, gradient }: { url: string; title: string; gradient: string }) => {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0.5)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el) return
+    const update = () => setScale(el.clientWidth / PHONE_WIDTH)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="rounded-[1.6rem] bg-neutral-900 p-[3px] shadow-2xl ring-1 ring-white/20 md:rounded-[2.4rem] md:p-1">
+      <div className="rounded-[1.4rem] bg-black p-[3px] md:rounded-[2.1rem] md:p-1">
+        <div
+          ref={boxRef}
+          className={`relative w-full overflow-hidden rounded-[1.15rem] bg-gradient-to-br md:rounded-[1.8rem] ${gradient}`}
+          style={{ aspectRatio: `${PHONE_WIDTH} / ${PHONE_HEIGHT}` }}
+        >
+          <iframe
+            src={url}
+            title={`${title} mobile preview`}
+            loading="lazy"
+            tabIndex={-1}
+            sandbox="allow-scripts allow-same-origin"
+            onLoad={() => setLoaded(true)}
+            style={{
+              width: PHONE_WIDTH,
+              height: PHONE_HEIGHT,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+            className={`pointer-events-none absolute left-0 top-0 max-w-none border-0 bg-white transition-opacity duration-700 ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+
+          {/* Dynamic island */}
+          <span className="absolute left-1/2 top-[1.8%] z-10 h-[3.2%] w-[28%] -translate-x-1/2 rounded-full bg-black" />
+
+          {/* Home indicator */}
+          <span className="absolute bottom-[1.2%] left-1/2 z-10 h-[0.6%] min-h-[2px] w-[34%] -translate-x-1/2 rounded-full bg-black/70" />
+
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${title}`}
+            className="absolute inset-0 z-20"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- One full-screen project ---------- */
 
 const ProjectScreen = ({ project, index }: { project: Project; index: number }) => {
@@ -278,7 +343,14 @@ const ProjectScreen = ({ project, index }: { project: Project; index: number }) 
             style={{ opacity: 0 }}
             className={`order-1 will-change-transform ${flip ? 'md:order-1' : 'md:order-2'}`}
           >
-            <BrowserFrame url={project.live} title={project.title} gradient={project.gradient} />
+            <div className="relative pb-6 md:pb-10">
+              <BrowserFrame url={project.live} title={project.title} gradient={project.gradient} />
+              {Boolean(project.live) && project.live !== '#' && (
+                <div className="absolute bottom-0 right-2 z-20 w-[24%] md:right-3 md:w-[22%]">
+                  <PhoneFrame url={project.live} title={project.title} gradient={project.gradient} />
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Text */}
