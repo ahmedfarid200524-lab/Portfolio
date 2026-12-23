@@ -62,7 +62,7 @@ const projects: Project[] = [
     description:
       'NOVA is a modern e-wallet app that puts everyday money in one place. You can check your balance at a glance and send or request money in a few taps. You can also top up, pay by scanning a code, and track every transaction with search and filters.',
     tags: ['UI Design', 'next.js', 'tailwind','typescript','api'],
-    live: 'https://pypath-lyart.vercel.app/',
+    live: 'https://nova-wallet-five.vercel.app',
     github: 'https://nova-wallet-five.vercel.app',
     from: 'zoom',
     gradient: 'from-yellow-400 to-pink-500',
