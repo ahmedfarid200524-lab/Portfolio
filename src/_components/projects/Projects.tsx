@@ -41,8 +41,8 @@ const projects: Project[] = [
     title: 'STRAY Wear',
     description:
       'STRAY is an independent streetwear brand built around individuality, bold expression, and unconventional design.',
-    tags: ['html', 'css', 'JS', 'Bootstrap', 'Design'],
-    live: 'https://stray-delta.vercel.app/',
+    tags: ['typescript', 'tailwind', 'next.js', 'backend', 'Design'],
+    live: 'https://stray-delta.vercel.app',
     github: 'https://github.com/ahmedfarid200524-lab/STRAY',
     from: 'bottom',
     gradient: 'from-pink-500 to-orange-400',
@@ -58,12 +58,12 @@ const projects: Project[] = [
     gradient: 'from-emerald-400 to-sky-500',
   },
   {
-    title: 'PyPath',
+    title: 'Nova',
     description:
-      'PyPath is a gamified coding platform designed to make learning programming fun and interactive. Users can learn languages like Python and JavaScript through structured courses, earn XP, maintain streaks, compete on leaderboards, challenge friends in coding battles, and connect through a developer community.',
-    tags: ['UI Design', 'Animations', 'AI'],
+      'NOVA is a modern e-wallet app that puts everyday money in one place. You can check your balance at a glance and send or request money in a few taps. You can also top up, pay by scanning a code, and track every transaction with search and filters.',
+    tags: ['UI Design', 'next.js', 'tailwind','typescript','api'],
     live: 'https://pypath-lyart.vercel.app/',
-    github: 'https://github.com/ahmedfarid200524-lab/pyPath',
+    github: 'https://nova-wallet-five.vercel.app',
     from: 'zoom',
     gradient: 'from-yellow-400 to-pink-500',
   },
