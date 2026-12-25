@@ -108,14 +108,17 @@ const BrowserFrame = ({
   url,
   title,
   gradient,
+  live,
 }: {
   url: string
   title: string
   gradient: string
+  live: boolean
 }) => {
   const boxRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.4)
   const [loaded, setLoaded] = useState(false)
+  if (!live && loaded) setLoaded(false)
   const hasSite = Boolean(url) && url !== '#'
 
   useEffect(() => {
@@ -150,6 +153,7 @@ const BrowserFrame = ({
       >
         {hasSite && (
           <>
+            {live ? (
             <iframe
               src={url}
               title={`${title} preview`}
@@ -167,6 +171,11 @@ const BrowserFrame = ({
                 loaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
+            ) : (
+              <span className="absolute inset-0 flex items-center justify-center px-4 text-center text-3xl font-semibold text-white">
+                {title}
+              </span>
+            )}
 
             {/* Click anywhere on the preview to open the real site */}
             <a
@@ -192,10 +201,21 @@ const BrowserFrame = ({
 const PHONE_WIDTH = 390 // iPhone-sized viewport the site renders at, then gets scaled down
 const PHONE_HEIGHT = 844
 
-const PhoneFrame = ({ url, title, gradient }: { url: string; title: string; gradient: string }) => {
+const PhoneFrame = ({
+  url,
+  title,
+  gradient,
+  live,
+}: {
+  url: string
+  title: string
+  gradient: string
+  live: boolean
+}) => {
   const boxRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.5)
   const [loaded, setLoaded] = useState(false)
+  if (!live && loaded) setLoaded(false)
 
   useEffect(() => {
     const el = boxRef.current
@@ -215,6 +235,7 @@ const PhoneFrame = ({ url, title, gradient }: { url: string; title: string; grad
           className={`relative w-full overflow-hidden rounded-[1.15rem] bg-gradient-to-br md:rounded-[1.8rem] ${gradient}`}
           style={{ aspectRatio: `${PHONE_WIDTH} / ${PHONE_HEIGHT}` }}
         >
+          {live && (
           <iframe
             src={url}
             title={`${title} mobile preview`}
@@ -232,6 +253,7 @@ const PhoneFrame = ({ url, title, gradient }: { url: string; title: string; grad
               loaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
+          )}
 
           {/* Dynamic island */}
           <span className="absolute left-1/2 top-[1.8%] z-10 h-[3.2%] w-[28%] -translate-x-1/2 rounded-full bg-black" />
@@ -258,6 +280,27 @@ const ProjectScreen = ({ project, index }: { project: Project; index: number }) 
   const wrapperRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
   const visualRef = useRef<HTMLDivElement>(null)
+  const [live, setLive] = useState(false)
+
+  // Live previews are heavy: run them only on larger screens, and only while
+  // the project is on screen. Phones crash if every site stays loaded.
+  useEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
+    const large = window.matchMedia('(min-width: 768px) and (pointer: fine)')
+    let visible = false
+    const update = () => setLive(visible && large.matches)
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      update()
+    })
+    observer.observe(wrapper)
+    large.addEventListener('change', update)
+    return () => {
+      observer.disconnect()
+      large.removeEventListener('change', update)
+    }
+  }, [])
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -344,10 +387,10 @@ const ProjectScreen = ({ project, index }: { project: Project; index: number }) 
             className={`order-1 will-change-transform ${flip ? 'md:order-1' : 'md:order-2'}`}
           >
             <div className="relative pb-6 md:pb-10">
-              <BrowserFrame url={project.live} title={project.title} gradient={project.gradient} />
+              <BrowserFrame url={project.live} title={project.title} gradient={project.gradient} live={live} />
               {Boolean(project.live) && project.live !== '#' && (
                 <div className="absolute bottom-0 right-2 z-20 w-[24%] md:right-3 md:w-[22%]">
-                  <PhoneFrame url={project.live} title={project.title} gradient={project.gradient} />
+                  <PhoneFrame url={project.live} title={project.title} gradient={project.gradient} live={live} />
                 </div>
               )}
             </div>
