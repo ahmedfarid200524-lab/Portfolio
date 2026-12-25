@@ -30,10 +30,10 @@ const projects: Project[] = [
   {
     title: 'modaber',
     description:
-      'A smart and secure financing platform that makes managing money, exploring financing options, and tracking payments simple. Get flexible financial solutions designed to fit your needs.',
-    tags: ['html', 'css'],
-    live: 'https://modaber-lac.vercel.app/',
-    github: 'https://github.com/ahmedfarid200524-lab/-',
+      'HORNED: A Figurine Story is an interactive 3D showcase of a hooded, horned figurine modelled in Blender. As you scroll, the camera moves around the character and highlights its horns, hood, chains, hands and boots. With the camera enabled, you can also wave to scroll, make a fist to move the figure, or pinch and drag to rotate it.',
+    tags: ['html', 'css','JavaScript','Three.js','GSAP','MediaPipe Hand Landmarker',
+    live: 'https://ahmedfarid200524-lab.github.io/hornedwebsite',
+    github: 'https://github.com/ahmedfarid200524-lab/hornedwebsite',
     from: 'right',
     gradient: 'from-sky-400 to-indigo-600',
   },
@@ -63,7 +63,7 @@ const projects: Project[] = [
       'NOVA is a modern e-wallet app that puts everyday money in one place. You can check your balance at a glance and send or request money in a few taps. You can also top up, pay by scanning a code, and track every transaction with search and filters.',
     tags: ['UI Design', 'next.js', 'tailwind','typescript','api'],
     live: 'https://nova-wallet-five.vercel.app',
-    github: 'https://nova-wallet-five.vercel.app',
+    github: 'https://github.com/ahmedfarid200524-lab/nova-wallet',
     from: 'zoom',
     gradient: 'from-yellow-400 to-pink-500',
   },
