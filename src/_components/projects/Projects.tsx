@@ -28,7 +28,7 @@ const projects: Project[] = [
     gradient: 'from-purple-500 via-pink-500 to-sky-400',
   },
   {
-    title: 'modaber',
+    title: 'Horned',
     description:
       'HORNED: A Figurine Story is an interactive 3D showcase of a hooded, horned figurine modelled in Blender. As you scroll, the camera moves around the character and highlights its horns, hood, chains, hands and boots. With the camera enabled, you can also wave to scroll, make a fist to move the figure, or pinch and drag to rotate it.',
     tags: ['html', 'css','JavaScript','Three.js','GSAP','MediaPipe Hand Landmarker',
